@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAN STYLE | Premium Men's Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black:#111;
+    --dark:#202020;
+    --beige:#d8c8b4;
+    --gray:#777;
+    --light:#f3f3f1;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {font-family:Inter,sans-serif;color:var(--black);overflow-x:hidden}
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
+img {display:block;max-width:100%}
+
+/* ANNOUNCEMENT */
+.topbar {
+    background:#111;color:white;text-align:center;
+    padding:11px;font-size:10px;letter-spacing:2px;
+}
+
+/* NAVBAR */
+header {
+    height:78px;background:white;display:flex;
+    align-items:center;justify-content:space-between;
+    padding:0 6%;position:sticky;top:0;z-index:100;
+    border-bottom:1px solid #eee;
+}
+.logo {
+    font-size:25px;font-weight:900;letter-spacing:3px;
+}
+.logo span {color:#b69b7d}
+nav {display:flex;gap:25px}
+nav a {
+    font-size:10px;font-weight:700;letter-spacing:1px;
+    position:relative;
+}
+nav a:after {
+    content:"";position:absolute;bottom:-7px;left:0;
+    width:0;height:1px;background:#111;transition:.3s;
+}
+nav a:hover:after {width:100%}
+.actions {display:flex;gap:18px;align-items:center}
+.icon {
+    border:0;background:none;font-size:21px;position:relative;
+}
+.count {
+    position:absolute;right:-8px;top:-8px;
+    background:#b69b7d;color:white;border-radius:50%;
+    font-size:9px;width:17px;height:17px;
+    display:grid;place-items:center;
+}
+.menu-btn {display:none}
+
+/* HERO */
+.hero {
+    height:calc(100vh - 105px);min-height:600px;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.05)),
+    url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=90')
+    center 35%/cover;
+    display:flex;align-items:center;padding:0 9%;
+    color:white;
+}
+.hero-content {max-width:650px;animation:appear 1s ease}
+.eyebrow {font-size:11px;letter-spacing:5px;margin-bottom:25px}
+.hero h1 {
+    font-size:clamp(55px,8vw,105px);
+    line-height:.99;font-weight:900;letter-spacing:-5px;
+}
+.hero h1 span {color:var(--beige)}
+.hero p {
+    max-width:430px;line-height:1.8;font-size:13px;
+    color:#ddd;margin:28px 0 35px;
+}
+.btn {
+    display:inline-block;padding:17px 30px;
+    background:white;color:#111;border:1px solid white;
+    font-size:10px;font-weight:800;letter-spacing:2px;
+    transition:.3s;
+}
+.btn:hover {background:transparent;color:white}
+.btn-dark {background:#111;color:white;border-color:#111}
+.btn-dark:hover {background:transparent;color:#111}
+.hero-links {display:flex;gap:12px;flex-wrap:wrap}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(30px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+/* GENERAL */
+.section {padding:95px 7%}
+.heading {margin-bottom:45px}
+.heading small {letter-spacing:4px;color:#a48b6e;font-size:10px;font-weight:700}
+.heading h2 {
+    font-size:43px;font-weight:800;letter-spacing:-2px;
+    margin-top:12px;
+}
+.heading p {color:#888;font-size:12px;margin-top:10px}
+
+/* CATEGORIES */
+.categories {
+    display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.category {
+    height:410px;position:relative;overflow:hidden;background:#eee;
+}
+.category img {
+    width:100%;height:100%;object-fit:cover;
+    transition:.7s;
+}
+.category:hover img {transform:scale(1.08)}
+.category:after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(transparent 45%,rgba(0,0,0,.65));
+}
+.category-info {
+    position:absolute;z-index:2;bottom:25px;left:23px;color:white;
+}
+.category-info h3 {font-size:20px;font-weight:800}
+.category-info a {
+    font-size:9px;letter-spacing:2px;
+    display:inline-block;margin-top:12px;border-bottom:1px solid white;
+    padding-bottom:5px;
+}
+
+/* PRODUCTS */
+.product-controls {
+    display:flex;justify-content:space-between;
+    align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:30px;
+}
+.filters {display:flex;gap:8px;flex-wrap:wrap}
+.filter {
+    background:white;border:1px solid #ddd;
+    padding:10px 15px;font-size:9px;font-weight:700;
+    letter-spacing:1px;transition:.3s;
+}
+.filter.active,.filter:hover {background:#111;color:white;border-color:#111}
+.control-right {display:flex;gap:10px}
+.search {
+    border:1px solid #ddd;padding:11px 13px;
+    outline:none;width:190px;font-size:11px;
+}
+.sort {
+    border:1px solid #ddd;padding:10px;
+    background:white;font-size:10px;
+}
+.products {
+    display:grid;grid-template-columns:repeat(4,1fr);gap:35px 18px;
+}
+.product {min-width:0;cursor:pointer}
+.product-image {
+    height:350px;position:relative;overflow:hidden;background:#eee;
+}
+.product-image img {
+    width:100%;height:100%;object-fit:cover;transition:.6s;
+}
+.product:hover .product-image img {transform:scale(1.06)}
+.tag {
+    position:absolute;top:14px;left:14px;background:white;
+    padding:7px 10px;font-size:8px;font-weight:800;letter-spacing:1px;
+}
+.heart {
+    position:absolute;right:12px;top:12px;
+    width:35px;height:35px;border:0;background:white;
+    border-radius:50%;font-size:19px;
+}
+.heart.active {color:#b36c6c}
+.add {
+    position:absolute;bottom:0;left:0;width:100%;
+    background:#111;color:white;border:0;padding:16px;
+    font-size:10px;font-weight:700;letter-spacing:2px;
+    transform:translateY(100%);transition:.3s;
+}
+.product:hover .add {transform:translateY(0)}
+.product-info {padding-top:15px}
+.product-info h3 {font-size:12px;font-weight:600}
+.product-info p {font-size:13px;font-weight:800;margin-top:8px}
+.product-info small {font-size:9px;color:#999;letter-spacing:1px}
+.no-products {grid-column:1/-1;padding:50px;text-align:center;color:#888}
+
+/* CAMPAIGN */
+.campaign {
+    min-height:530px;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.45)),
+    url('https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1800&q=90')
+    center/cover;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;color:white;padding:40px;
+}
+.campaign small {letter-spacing:5px;font-size:10px}
+.campaign h2 {
+    font-size:clamp(40px,7vw,75px);font-weight:900;
+    letter-spacing:-3px;margin:20px 0 30px;
+}
+
+/* BENEFITS */
+.benefits {
+    background:var(--light);padding:65px 7%;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:25px;
+}
+.benefit {text-align:center}
+.benefit .symbol {font-size:26px}
+.benefit h3 {font-size:11px;letter-spacing:1px;margin:15px 0 10px}
+.benefit p {font-size:11px;color:#888;line-height:1.7}
+
+/* NEWSLETTER */
+.newsletter {padding:100px 20px;text-align:center}
+.newsletter small {letter-spacing:4px;color:#a48b6e;font-size:10px}
+.newsletter h2 {font-size:40px;font-weight:900;margin:15px 0}
+.newsletter p {font-size:12px;color:#888;margin-bottom:25px}
+.newsletter form {display:flex;max-width:450px;margin:auto}
+.newsletter input {
+    flex:1;min-width:0;padding:15px;border:1px solid #ddd;outline:none;
+}
+.newsletter button {
+    padding:0 22px;background:#111;color:white;border:0;
+    font-size:9px;letter-spacing:1px;font-weight:700;
+}
+
+/* FOOTER */
+footer {background:#111;color:white;padding:70px 7% 25px}
+.footer-grid {
+    display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px;
+}
+.footer-brand .logo {font-size:28px}
+.footer-brand p {color:#999;font-size:11px;line-height:2;max-width:280px;margin-top:20px}
+.footer-column h4 {font-size:10px;letter-spacing:2px;margin-bottom:22px}
+.footer-column a {display:block;color:#999;font-size:11px;margin-bottom:15px}
+.footer-column a:hover {color:white}
+.copyright {
+    border-top:1px solid #333;margin-top:55px;padding-top:25px;
+    color:#777;font-size:10px;display:flex;justify-content:space-between;
+}
+
+/* CART */
+.overlay {
+    position:fixed;inset:0;background:rgba(0,0,0,.5);
+    z-index:200;opacity:0;visibility:hidden;transition:.3s;
+}
+.overlay.show {opacity:1;visibility:visible}
+.drawer {
+    position:fixed;right:-450px;top:0;height:100%;
+    width:min(420px,100%);background:white;z-index:201;
+    padding:25px;transition:.4s;overflow-y:auto;
+}
+.drawer.show {right:0}
+.drawer-header {
+    display:flex;justify-content:space-between;
+    border-bottom:1px solid #eee;padding-bottom:20px;
+}
+.drawer-header h2 {font-size:19px}
+.close {border:0;background:none;font-size:25px}
+.cart-product {
+    display:flex;gap:15px;padding:20px 0;border-bottom:1px solid #eee;
+}
+.cart-product img {width:85px;height:105px;object-fit:cover}
+.cart-product h4 {font-size:12px;margin-bottom:10px}
+.cart-product p {font-size:12px;font-weight:700}
+.quantity {display:flex;gap:12px;align-items:center;margin-top:12px}
+.quantity button {width:25px;height:25px;background:white;border:1px solid #ddd}
+.remove {background:none;border:0;color:#999;font-size:10px;margin-top:10px}
+.total {
+    display:flex;justify-content:space-between;
+    margin-top:25px;font-weight:800;
+}
+.checkout {
+    width:100%;padding:17px;background:#111;color:white;
+    border:0;margin-top:22px;font-size:10px;letter-spacing:2px;
+}
+
+/* PRODUCT MODAL */
+.modal-overlay {
+    position:fixed;inset:0;background:rgba(0,0,0,.65);
+    z-index:300;display:none;place-items:center;padding:20px;
+}
+.modal-overlay.show {display:grid}
+.modal {
+    background:white;width:min(800px,100%);max-height:90vh;
+    overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;
+    position:relative;
+}
+.modal img {width:100%;height:500px;object-fit:cover}
+.modal-info {padding:45px 30px}
+.modal-info h2 {font-size:25px;margin:15px 0}
+.modal-info p {font-size:13px;color:#777;line-height:1.8}
+.modal-price {font-size:20px;font-weight:800;margin:20px 0}
+.size-options {display:flex;gap:8px;margin:12px 0 20px}
+.size-options button {
+    width:38px;height:38px;background:white;border:1px solid #ddd;
+    font-size:11px;
+}
+.size-options button.selected {background:#111;color:white}
+.modal-close {
+    position:absolute;right:12px;top:10px;
+    background:white;border:0;font-size:25px;z-index:2;
+}
+.modal-add {
+    width:100%;padding:16px;background:#111;color:white;
+    border:0;font-size:10px;letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1050px) {
+    nav {gap:12px}
+    nav a {font-size:8px}
+    .products {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px) {
+    header {height:68px;padding:0 5%}
+    .logo {font-size:21px}
+    .menu-btn {display:block}
+    nav {
+        display:none;position:absolute;top:68px;left:0;
+        width:100%;background:white;padding:25px;
+        flex-direction:column;gap:22px;
+    }
+    nav.open {display:flex}
+    nav a {font-size:11px}
+    .hero {height:650px;padding:0 7%;background-position:60% center}
+    .hero h1 {font-size:62px;letter-spacing:-3px}
+    .section {padding:65px 5%}
+    .heading h2 {font-size:34px}
+    .categories {grid-template-columns:repeat(2,1fr)}
+    .category {height:300px}
+    .products {grid-template-columns:repeat(2,1fr);gap:25px 12px}
+    .product-image {height:270px}
+    .add {transform:translateY(0);padding:12px 5px}
+    .benefits {grid-template-columns:repeat(2,1fr);padding:50px 5%}
+    .footer-grid {grid-template-columns:repeat(2,1fr)}
+    .footer-brand {grid-column:span 2}
+    .copyright {flex-direction:column;gap:10px}
+    .modal {grid-template-columns:1fr}
+    .modal img {height:300px}
+    .modal-info {padding:25px}
+}
+@media(max-width:420px) {
+    .product-image {height:220px}
+    .category {height:250px}
+    .category-info {left:12px;bottom:15px}
+    .category-info h3 {font-size:15px}
+    .control-right {width:100%}
+    .search {flex:1;width:100%}
+    .sort {max-width:125px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">FREE SHIPPING ON ORDERS OVER 500,000 UZS · NEW COLLECTION 2026</div>
+
+<header>
+    <a href="#home" class="logo">MAN<span>STYLE</span></a>
+
+    <nav id="nav">
+        <a href="#home">HOME</a>
+        <a href="#products">NEW ARRIVALS</a>
+        <a href="#categories">CLOTHING</a>
+        <a href="#categories">SHOES</a>
+        <a href="#categories">ACCESSORIES</a>
+        <a href="#collection">COLLECTIONS</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+
+    <div class="actions">
+        <button class="icon" id="searchBtn" aria-label="Search">⌕</button>
+        <button class="icon" id="favoritesBtn" aria-label="Favorites">♡</button>
+        <button class="icon" id="cartBtn" aria-label="Shopping cart">
+            ♧ <span class="count" id="cartCount">0</span>
+        </button>
+        <button class="icon menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">MAN STYLE · EST. 2026</div>
+        <h1>STYLE IS A <span>STATEMENT.</span></h1>
+        <p>
+            Discover the new generation of men's fashion.
+            Designed for confidence. Made for everyday excellence.
+        </p>
+        <div class="hero-links">
+            <a href="#products" class="btn">SHOP COLLECTION →</a>
+            <a href="#categories" class="btn" style="background:transparent;color:white">EXPLORE MORE</a>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="heading">
+        <small>DISCOVER YOUR LOOK</small>
+        <h2>EXPLORE YOUR STYLE.</h2>
+        <p>Find your signature look.</p>
+    </div>
+
+    <div class="categories">
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85" alt="Casual wear">
+            <div class="category-info">
+                <h3>CASUAL WEAR</h3>
+                <a href="#products" onclick="setFilter('T-Shirts')">EXPLORE →</a>
+            </div>
+        </div>
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85" alt="Formal wear">
+            <div class="category-info">
+                <h3>FORMAL WEAR</h3>
+                <a href="#products" onclick="setFilter('Shirts')">EXPLORE →</a>
+            </div>
+        </div>
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=85" alt="Shoes">
+            <div class="category-info">
+                <h3>SHOES</h3>
+                <a href="#products" onclick="setFilter('Shoes')">EXPLORE →</a>
+            </div>
+        </div>
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85" alt="Accessories">
+            <div class="category-info">
+                <h3>ACCESSORIES</h3>
+                <a href="#products" onclick="setFilter('All')">EXPLORE →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+    <div class="heading">
+        <small>THE LATEST SELECTION</small>
+        <h2>NEW ARRIVALS.</h2>
+        <p>Essentials for the modern man.</p>
+    </div>
+
+    <div class="product-controls">
+        <div class="filters">
+            <button class="filter active" data-filter="All">ALL</button>
+            <button class="filter" data-filter="T-Shirts">T-SHIRTS</button>
+            <button class="filter" data-filter="Shirts">SHIRTS</button>
+            <button class="filter" data-filter="Hoodies">HOODIES</button>
+            <button class="filter" data-filter="Jackets">JACKETS</button>
+            <button class="filter" data-filter="Trousers">TROUSERS</button>
+            <button class="filter" data-filter="Shoes">SHOES</button>
+        </div>
+
+        <div class="control-right">
+            <input type="search" class="search" id="searchInput" placeholder="Search products...">
+            <select class="sort" id="sortSelect">
+                <option value="default">Sort by</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="new">Newest</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="products" id="productGrid"></div>
+</section>
+
+<!-- COLLECTION -->
+<section class="campaign" id="collection">
+    <div>
+        <small>MAN STYLE · SIGNATURE COLLECTION</small>
+        <h2>BUILT FOR THE<br>MODERN MAN.</h2>
+        <a href="#products" class="btn">DISCOVER COLLECTION →</a>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="about">
+    <div class="benefit">
+        <div class="symbol">◇</div>
+        <h3>PREMIUM QUALITY</h3>
+        <p>Carefully selected materials and exceptional details.</p>
+    </div>
+    <div class="benefit">
+        <div class="symbol">✦</div>
+        <h3>MODERN DESIGN</h3>
+        <p>Timeless essentials with a contemporary touch.</p>
+    </div>
+    <div class="benefit">
+        <div class="symbol">↗</div>
+        <h3>FAST DELIVERY</h3>
+        <p>Quick and reliable delivery to your doorstep.</p>
+    </div>
+    <div class="benefit">
+        <div class="symbol">↻</div>
+        <h3>EASY RETURNS</h3>
+        <p>A simple and convenient return experience.</p>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <small>JOIN THE MAN STYLE COMMUNITY</small>
+    <h2>STAY AHEAD OF THE STYLE.</h2>
+    <p>Subscribe for exclusive offers and new arrivals.</p>
+    <form id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" required>
+        <button>SUBSCRIBE →</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="logo">MAN<span>STYLE</span></div>
+            <p>Modern fashion for confident men. Timeless essentials, exceptional style and quality in every detail.</p>
+        </div>
+        <div class="footer-column">
+            <h4>SHOP</h4>
+            <a href="#products">New Arrivals</a>
+            <a href="#products">Clothing</a>
+            <a href="#products">Shoes</a>
+            <a href="#products">Accessories</a>
+        </div>
+        <div class="footer-column">
+            <h4>SUPPORT</h4>
+            <a href="#about">About Us</a>
+            <a href="#contact">Delivery</a>
+            <a href="#contact">Returns</a>
+            <a href="#contact">Privacy Policy</a>
+        </div>
+        <div class="footer-column" id="contact">
+            <h4>CONTACT</h4>
+            <a href="tel:+998901234567">+998 90 123 45 67</a>
+            <a href="mailto:info@manstyle.uz">info@manstyle.uz</a>
+            <a href="https://instagram.com/">Instagram</a>
+            <a href="https://t.me/">Telegram</a>
+        </div>
+    </div>
+    <div class="copyright">
+        <span>© 2026 MAN STYLE. ALL RIGHTS RESERVED.</span>
+        <span>DRESS LIKE YOU MEAN IT.</span>
+    </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+    <div class="drawer-header">
+        <h2>YOUR SHOPPING BAG</h2>
+        <button class="close" id="closeCart">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="total">
+        <span>TOTAL</span>
+        <span id="cartTotal">0 UZS</span>
+    </div>
+    <button class="checkout" id="checkout">PROCEED TO CHECKOUT →</button>
+</div>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <button class="modal-close" id="modalClose">×</button>
+        <img id="modalImage" src="" alt="Product">
+        <div class="modal-info">
+            <small id="modalCategory"></small>
+            <h2 id="modalName"></h2>
+            <p>Premium quality, carefully selected materials and modern design. A perfect addition to your wardrobe.</p>
+            <div class="modal-price" id="modalPrice"></div>
+            <strong style="font-size:11px">SELECT SIZE</strong>
+            <div class="size-options" id="sizeOptions">
+                <button>XS</button><button>S</button><button>M</button>
+                <button>L</button><button>XL</button><button>XXL</button>
+            </div>
+            <strong style="font-size:11px">QUANTITY</strong>
+            <div style="display:flex;gap:15px;align-items:center;margin:12px 0 25px">
+                <button id="qtyMinus">−</button>
+                <span id="modalQty">1</span>
+                <button id="qtyPlus">+</button>
+            </div>
+            <button class="modal-add" id="modalAdd">ADD TO BAG →</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// PRODUCT DATABASE
+const products = [
+ {id:1,name:"Premium Black Oversized T-Shirt",price:220000,category:"T-Shirts",tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85"},
+ {id:2,name:"Classic Beige Hoodie",price:380000,category:"Hoodies",tag:"NEW",image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85"},
+ {id:3,name:"Modern Slim Fit Shirt",price:320000,category:"Shirts",tag:"NEW",image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=85"},
+ {id:4,name:"Luxury Black Jacket",price:650000,category:"Jackets",tag:"PREMIUM",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85"},
+ {id:5,name:"Minimalist Sneakers",price:490000,category:"Shoes",tag:"POPULAR",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"},
+ {id:6,name:"Premium Men's Trousers",price:350000,category:"Trousers",tag:"",image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=85"},
+ {id:7,name:"Casual Denim Jeans",price:410000,category:"Trousers",tag:"NEW",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=85"},
+ {id:8,name:"Classic Men's Coat",price:850000,category:"Jackets",tag:"PREMIUM",image:"https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=700&q=85"},
+ {id:9,name:"White Essential T-Shirt",price:190000,category:"T-Shirts",tag:"",image:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=85"},
+ {id:10,name:"Urban Street Hoodie",price:420000,category:"Hoodies",tag:"NEW",image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=85"},
+ {id:11,name:"Elegant White Shirt",price:290000,category:"Shirts",tag:"",image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=700&q=85"},
+ {id:12,name:"Classic Leather Sneakers",price:570000,category:"Shoes",tag:"POPULAR",image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=85"}
+];
+
+const money = n => n.toLocaleString("en-US")+" UZS";
+
+let cart = JSON.parse(localStorage.getItem("manCart") || "[]");
+let favorites = JSON.parse(localStorage.getItem("manFavorites") || "[]");
+let currentFilter = "All";
+let currentProduct = null;
+let selectedSize = "M";
+let modalQuantity = 1;
+
+const grid = document.getElementById("productGrid");
+
+function saveData() {
+    localStorage.setItem("manCart",JSON.stringify(cart));
+    localStorage.setItem("manFavorites",JSON.stringify(favorites));
+}
+
+// RENDER PRODUCTS
+function renderProducts() {
+    let search = document.getElementById("searchInput").value.toLowerCase();
+    let sort = document.getElementById("sortSelect").value;
+
+    let list = products.filter(p =>
+        (currentFilter === "All" || p.category === currentFilter) &&
+        (p.name.toLowerCase().includes(search))
+    );
+
+    if(sort === "low") list.sort((a,b)=>a.price-b.price);
+    if(sort === "high") list.sort((a,b)=>b.price-a.price);
+    if(sort === "new") list.sort((a,b)=>b.id-a.id);
+
+    if(!list.length) {
+        grid.innerHTML='<div class="no-products">No products found.</div>';
+        return;
+    }
+
+    grid.innerHTML = list.map(p=>`
+        <article class="product">
+            <div class="product-image" onclick="openProduct(${p.id})">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+                ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+                <button class="heart ${favorites.includes(p.id)?"active":""}"
+                    onclick="toggleFavorite(event,${p.id})">♥</button>
+                <button class="add" onclick="quickAdd(event,${p.id})">+ ADD TO BAG</button>
+            </div>
+            <div class="product-info" onclick="openProduct(${p.id})">
+                <small>${p.category.toUpperCase()}</small>
+                <h3>${p.name}</h3>
+                <p>${money(p.price)}</p>
+            </div>
+        </article>
+    `).join("");
+}
+
+// FILTER
+document.querySelectorAll(".filter").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter=btn.dataset.filter;
+        renderProducts();
+    });
+});
+
+function setFilter(category) {
+    currentFilter=category;
+    document.querySelectorAll(".filter").forEach(b=>{
+        b.classList.toggle("active",b.dataset.filter===category);
+    });
+    renderProducts();
+}
+
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("sortSelect").addEventListener("change",renderProducts);
+
+document.getElementById("searchBtn").addEventListener("click",()=>{
+    document.getElementById("products").scrollIntoView();
+    document.getElementById("searchInput").focus();
+});
+
+// FAVORITES
+function toggleFavorite(e,id) {
+    e.stopPropagation();
+    favorites = favorites.includes(id)
+        ? favorites.filter(x=>x!==id)
+        : [...favorites,id];
+    saveData();
+    renderProducts();
+}
+
+document.getElementById("favoritesBtn").addEventListener("click",()=>{
+    currentFilter="All";
+    document.querySelectorAll(".filter").forEach(b=>{
+        b.classList.toggle("active",b.dataset.filter==="All");
+    });
+    document.getElementById("searchInput").value="";
+    renderProducts();
+
+    const favoriteIds = favorites;
+    if(!favoriteIds.length) {
+        alert("You have no favorite products yet.");
+        return;
+    }
+
+    grid.innerHTML=products.filter(p=>favoriteIds.includes(p.id)).map(p=>`
+        <article class="product">
+            <div class="product-image" onclick="openProduct(${p.id})">
+                <img src="${p.image}" alt="${p.name}">
+                <button class="heart active" onclick="toggleFavorite(event,${p.id})">♥</button>
+                <button class="add" onclick="quickAdd(event,${p.id})">+ ADD TO BAG</button>
+            </div>
+            <div class="product-info"><h3>${p.name}</h3><p>${money(p.price)}</p></div>
+        </article>
+    `).join("");
+    document.getElementById("products").scrollIntoView();
+});
+
+// CART
+function addToCart(id,size="M",quantity=1) {
+    let existing=cart.find(p=>p.id===id && p.size===size);
+    if(existing) existing.quantity+=quantity;
+    else cart.push({id,size,quantity});
+    saveData();
+    renderCart();
+}
+
+function quickAdd(e,id) {
+    e.stopPropagation();
+    addToCart(id);
+    openCart();
+}
+
+function removeCart(id,size) {
+    cart=cart.filter(p=>!(p.id===id && p.size===size));
+    saveData();
+    renderCart();
+}
+
+function changeQuantity(id,size,change) {
+    let item=cart.find(p=>p.id===id && p.size===size);
+    if(!item)return;
+    item.quantity+=change;
+    if(item.quantity<=0)removeCart(id,size);
+    else {saveData();renderCart();}
+}
+
+function renderCart() {
+    let count=cart.reduce((s,p)=>s+p.quantity,0);
+    let total=0;
+    document.getElementById("cartCount").textContent=count;
+
+    document.getElementById("cartItems").innerHTML=cart.length
+    ?cart.map(item=>{
+        let p=products.find(x=>x.id===item.id);
+        total+=p.price*item.quantity;
+        return `
+        <div class="cart-product">
+            <img src="${p.image}" alt="${p.name}">
+            <div>
+                <h4>${p.name}</h4>
+                <p>${money(p.price)}</p>
+                <small>Size: ${item.size}</small>
+                <div class="quantity">
+                    <button onclick="changeQuantity(${p.id},'${item.size}',-1)">−</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="changeQuantity(${p.id},'${item.size}',1)">+</button>
+                </div>
+                <button class="remove" onclick="removeCart(${p.id},'${item.size}')">REMOVE</button>
+            </div>
+        </div>`;
+    }).join("")
+    :'<p style="padding:35px 0;color:#999;font-size:13px">Your shopping bag is empty.</p>';
+
+    document.getElementById("cartTotal").textContent=money(total);
+}
+
+const drawer=document.getElementById("drawer");
+const overlay=document.getElementById("overlay");
+
+function openCart() {
+    drawer.classList.add("show");
+    overlay.classList.add("show");
+}
+function closeCart() {
+    drawer.classList.remove("show");
+    overlay.classList.remove("show");
+}
+
+document.getElementById("cartBtn").onclick=openCart;
+document.getElementById("closeCart").onclick=closeCart;
+overlay.onclick=closeCart;
+
+// PRODUCT DETAILS
+function openProduct(id) {
+    currentProduct=products.find(p=>p.id===id);
+    selectedSize="M";
+    modalQuantity=1;
+
+    document.getElementById("modalImage").src=currentProduct.image;
+    document.getElementById("modalName").textContent=currentProduct.name;
+    document.getElementById("modalPrice").textContent=money(currentProduct.price);
+    document.getElementById("modalCategory").textContent=currentProduct.category.toUpperCase();
+    document.getElementById("modalQty").textContent=modalQuantity;
+
+    document.querySelectorAll("#sizeOptions button").forEach(b=>{
+        b.classList.toggle("selected",b.textContent==="M");
+        b.onclick=()=>{
+            selectedSize=b.textContent;
+            document.querySelectorAll("#sizeOptions button").forEach(x=>
+                x.classList.toggle("selected",x===b)
+            );
+        };
+    });
+
+    document.getElementById("modalOverlay").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("modalOverlay").classList.remove("show");
+}
+
+document.getElementById("modalClose").onclick=closeModal;
+document.getElementById("modalOverlay").addEventListener("click",e=>{
+    if(e.target.id==="modalOverlay")closeModal();
+});
+
+document.getElementById("qtyMinus").onclick=()=>{
+    modalQuantity=Math.max(1,modalQuantity-1);
+    document.getElementById("modalQty").textContent=modalQuantity;
+};
+document.getElementById("qtyPlus").onclick=()=>{
+    modalQuantity++;
+    document.getElementById("modalQty").textContent=modalQuantity;
+};
+
+document.getElementById("modalAdd").onclick=()=>{
+    if(!currentProduct)return;
+    addToCart(currentProduct.id,selectedSize,modalQuantity);
+    closeModal();
+    openCart();
+};
+
+// CHECKOUT
+document.getElementById("checkout").onclick=()=>{
+    if(!cart.length) {
+        alert("Your shopping bag is empty!");
+        return;
+    }
+
+    let total=cart.reduce((sum,item)=>{
+        let p=products.find(x=>x.id===item.id);
+        return sum+p.price*item.quantity;
+    },0);
+
+    let details=cart.map(item=>{
+        let p=products.find(x=>x.id===item.id);
+        return `${p.name} | Size: ${item.size} | Qty: ${item.quantity} | ${money(p.price*item.quantity)}`;
+    }).join("\n");
+
+    let message=`Hello MAN STYLE! I want to place an order:\n\n${details}\n\nTOTAL: ${money(total)}`;
+
+    // Replace this number with your real WhatsApp number.
+    const whatsappNumber="998901234567";
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,"_blank");
+};
+
+// MOBILE MENU
+document.getElementById("menuBtn").onclick=()=>{
+    document.getElementById("nav").classList.toggle("open");
+};
+
+document.querySelectorAll("#nav a").forEach(a=>{
+    a.addEventListener("click",()=>{
+        document.getElementById("nav").classList.remove("open");
+    });
+});
+
+// NEWSLETTER
+document.getElementById("newsletterForm").onsubmit=e=>{
+    e.preventDefault();
+    alert("Thank you for subscribing to MAN STYLE!");
+    e.target.reset();
+};
+
+// INIT
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
